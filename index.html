@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Khagesh — Data, Data Science, Machine Learning and AI. Building things with data and curiosity.">
+  <title>Khagesh | Data &amp; ML/AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Decorative coffee animation — intentionally isolated from the rest of the page. */
+    .hero { position: relative; }
+    .coffee-animation {
+      position: absolute;
+      width: 150px;
+      height: 190px;
+      right: clamp(12px, 5vw, 72px);
+      top: 50%;
+      transform: translateY(-42%);
+      pointer-events: none;
+      z-index: 0;
+      opacity: .9;
+      animation: coffee-float 4.8s ease-in-out infinite;
+    }
+    .coffee-cup {
+      position: absolute; left: 24px; top: 76px;
+      width: 91px; height: 65px;
+      background: linear-gradient(145deg, #f3e8d5, #cdb99e);
+      border-radius: 8px 8px 27px 27px;
+      box-shadow: inset -9px -5px 14px rgba(76, 48, 28, .16), 0 13px 22px rgba(0,0,0,.18);
+      transform: rotate(-5deg);
+    }
+    .coffee-cup::before {
+      content: ''; position: absolute; width: 26px; height: 31px;
+      right: -22px; top: 10px; border: 8px solid #d9c8b0;
+      border-left: 0; border-radius: 0 18px 18px 0;
+    }
+    .coffee-cup::after {
+      content: ''; position: absolute; left: 7px; right: 7px; top: 5px; height: 12px;
+      border-radius: 50%; background: radial-gradient(ellipse, #6a3b22 0 55%, #a8754d 58% 72%, #eee0ca 75%);
+    }
+    .coffee-saucer {
+      position: absolute; left: 12px; top: 137px; width: 125px; height: 17px;
+      border-radius: 50%; background: linear-gradient(#e8dccb, #aa9277);
+      box-shadow: 0 10px 15px rgba(0,0,0,.16); transform: rotate(-5deg);
+    }
+    .coffee-steam {
+      position: absolute; top: 16px; width: 12px; height: 47px;
+      border-left: 2px solid rgba(194, 166, 132, .8); border-radius: 50%;
+      filter: blur(.35px); animation: steam-rise 2.3s ease-in-out infinite;
+    }
+    .coffee-steam.one { left: 54px; transform: rotate(12deg); }
+    .coffee-steam.two { left: 78px; top: 7px; animation-delay: .65s; transform: rotate(-10deg); }
+    .coffee-steam.three { left: 99px; top: 20px; animation-delay: 1.15s; transform: rotate(14deg); }
+    .coffee-code {
+      position: absolute; right: 0; top: 0; color: #b98a61;
+      font: 11px/1.6 'DM Mono', monospace; letter-spacing: .04em;
+      opacity: .7; transform: rotate(5deg);
+    }
+    @keyframes coffee-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+    @keyframes steam-rise {
+      0% { opacity: 0; translate: 0 9px; scale: .8  .8; }
+      35% { opacity: .8; }
+      100% { opacity: 0; translate: 5px -19px; scale: 1.15 1.1; }
+    }
+    @media (max-width: 850px) { .coffee-animation { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .coffee-animation, .coffee-steam { animation: none; }
+    }
+
+    .game-container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #111827;
+    color: white;
+    border-radius: 18px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .game-container h2 {
+    color: #38bdf8;
+  }
+
+  .game-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    font-size: 17px;
+  }
+
+  #gameArea {
+    height: 280px;
+    background: #1e293b;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #334155;
+  }
+
+  #dot {
+    width: 35px;
+    height: 35px;
+    background: #38bdf8;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 0 15px #38bdf8;
+  }
+
+  #startBtn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  #startBtn:hover {
+    background: #7dd3fc;
+  }
+
+  #message {
+    margin-top: 15px;
+    color: #cbd5e1;
+  }
+  </style>
+
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="logo" href="#top" aria-label="Khagesh home">Khagesh<span>.</span></a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">☀️ Light</button>
+    </header>
+
+    <div class="statusbar">
+      <span>PORTFOLIO / 2026</span>
+      <span>AVAILABLE FOR OPPORTUNITIES ✳</span>
+    </div>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow">HELLO WORLD. I'M KHAGESH ✳</div>
+        <h1>Building things<br>with data &amp; <em>curiosity.</em></h1>
+        <p class="hero-desc">
+          I'm a <strong>Data &amp; ML/AI Engineer</strong> passionate about building intelligent,
+          data-driven solutions that solve real-world problems. With experience supporting
+          <strong>Data Engineering</strong> and <strong>Data Science</strong> workflows, I work across
+          the data lifecycle — from data processing and analysis to machine learning model
+          development and AI-powered applications.
+          <br><br>
+          Part analytical thinker, part creative problem solver, and full-time enemy of
+          unnecessary manual work.
+        </p>
+        <div class="hero-note">PYTHON · DATA · DATA SCIENCE · MACHINE LEARNING · GENAI · BUILDING COOL STUFF</div>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/khagesh1001" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="button" href="https://www.linkedin.com/in/khagesh-singh/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+        <div class="coffee-animation" aria-hidden="true">
+          <span class="coffee-code">&lt;brew /&gt;<br>while (awake) {<br>&nbsp; code();<br>}</span>
+          <span class="coffee-steam one"></span>
+          <span class="coffee-steam two"></span>
+          <span class="coffee-steam three"></span>
+          <span class="coffee-saucer"></span>
+          <span class="coffee-cup"></span>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-kicker">01 / SELECTED WORK</div>
+        <h2>Things I've built.</h2>
+        <p class="section-desc">A collection of experiments, ideas and occasional existential debugging crises.</p>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top"><span class="project-number">01 / GENERATIVE AI</span><span class="project-symbol">◈</span></div>
+            <h3>Where's my context?</h3>
+            <div class="tags"><span>Python</span><span>LangChain</span><span>Streamlit</span><span>ChromaDB</span><span>LLMs</span><span>Prompt Engineering</span></div>
+            <div class="project-reveal">
+              <p>A Retrieval-Augmented Generation (RAG) system that lets users upload PDF documents and ask questions based on their content. It retrieves relevant information and generates context-aware responses, making lengthy documents easier to explore.</p>
+              <div class="project-links"><a href="https://wheres-my-context.streamlit.app/" target="_blank" rel="noreferrer">↗ Live Demo</a><a href="https://github.com/khagesh1001/Wheres-my-context" target="_blank" rel="noreferrer">↗ GitHub</a></div>
+            </div>
+            <button class="details-toggle" type="button" aria-expanded="false">View details <span>＋</span></button>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top"><span class="project-number">02 / MACHINE LEARNING</span><span class="project-symbol">◉</span></div>
+            <h3>CardioSense.ML</h3>
+            <div class="tags"><span>Python</span><span>Pandas</span><span>Matplotlib</span><span>NumPy</span><span>XGBoost</span><span>Scikit-learn</span></div>
+            <div class="project-reveal">
+              <p>A machine-learning heart disease risk prediction project that analyzes health parameters to estimate the likelihood of heart disease. It explores data-driven prediction using trained classification algorithms.</p>
+              <div class="project-links"><a href="https://cardio-sense.streamlit.app/" target="_blank" rel="noreferrer">↗ Live Demo</a><a href="https://github.com/khagesh1001/CardioSense-app-repo" target="_blank" rel="noreferrer">↗ GitHub</a></div>
+            </div>
+            <button class="details-toggle" type="button" aria-expanded="false">View details <span>＋</span></button>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top"><span class="project-number">03 / DATA ENGINEERING</span><span class="project-symbol">✳</span></div>
+            <h3>Retail Pipeline</h3>
+            <div class="tags"><span>SQL</span><span>PySpark</span><span>Databricks</span><span>Power BI</span></div>
+            <div class="project-reveal">
+              <p>An end-to-end retail data pipeline using Databricks, PySpark, SQL and dashboards. It follows Medallion Architecture (Bronze, Silver, Gold) for batch transaction data, enabling data cleaning, transformation, aggregation and business analytics.</p>
+              <div class="project-links"><a href="https://github.com/khagesh1001/Retail_Data_Pipeline" target="_blank" rel="noreferrer">↗ GitHub</a></div>
+            </div>
+            <button class="details-toggle" type="button" aria-expanded="false">View details <span>＋</span></button>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top"><span class="project-number">04 / MACHINE LEARNING</span><span class="project-symbol">⌘</span></div>
+            <h3>House Price Prediction</h3>
+            <div class="tags"><span>Pandas</span><span>NumPy</span><span>Regression</span><span>Seaborn</span></div>
+            <div class="project-reveal">
+              <p>An end-to-end regression project estimating median housing values from California housing-block demographic, income and geographic features. The notebook covers EDA, preprocessing, cross-validation, model comparison, hyperparameter search and evaluation.</p>
+              <div class="project-links"><a href="https://github.com/khagesh1001/HousePrice_Prediction_ML" target="_blank" rel="noreferrer">↗ GitHub</a></div>
+            </div>
+            <button class="details-toggle" type="button" aria-expanded="false">View details <span>＋</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="section-kicker">02 / PROFESSIONAL JOURNEY</div>
+        <h2>Five years. One journey.</h2>
+        <p class="section-desc">Building with data, exploring AI, and continuously expanding what I can do with technology.</p>
+
+        <div class="experience-card">
+          <div class="experience-top">
+            <div><h3>Accenture</h3><p>Data Science &amp; Engineering · Analytics · AI/ML</p></div>
+            <span class="duration">Nov 2020 — Feb 2026</span>
+          </div>
+          <p class="experience-intro">Over five years of working across data science, engineering, analytics and machine learning — building data pipelines, transforming raw data into business-ready insights, and exploring practical applications of AI.</p>
+          <div class="experience-grid">
+            <div class="experience-area"><div class="area-title">01 / DATA ENGINEERING</div><p>Built and maintained 6+ ETL/ELT pipelines using SSIS, Azure Data Factory and Databricks. Worked with 20+ datasets and automated large-scale data processing workflows.</p></div>
+            <div class="experience-area"><div class="area-title">02 / DATA ANALYTICS</div><p>Developed SQL transformations, optimised queries, performed data quality checks and built Databricks BI dashboards for leadership.</p></div>
+            <div class="experience-area"><div class="area-title">03 / MACHINE LEARNING</div><p>Developed predictive models using curated datasets, covering feature engineering, model selection, evaluation and deployment workflows.</p></div>
+            <div class="experience-area"><div class="area-title">04 / GENERATIVE AI</div><p>Exploring LLM applications, RAG architectures and AI-powered automation to build practical intelligent solutions.</p></div>
+          </div>
+          <div class="impact">
+            <div class="area-title">SELECTED IMPACT</div>
+            <div class="impact-grid">
+              <div><strong>300K+</strong><span>Daily records processed</span></div>
+              <div><strong>78%</strong><span>Reduction in pipeline runtime</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="section-kicker">03 / MY TOOLKIT</div>
+        <h2>Tools of the trade.</h2>
+        <p class="section-desc">My current arsenal. Not claiming to know everything. Yet.</p>
+        <div class="skills-grid">
+          <div class="skill-card"><span class="skill-number">01</span><h3>PROGRAMMING</h3><p>Python · SQL · Git · APIs</p></div>
+          <div class="skill-card"><span class="skill-number">02</span><h3>DATA ANALYTICS</h3><p>Pandas · NumPy · Excel · Power BI</p></div>
+          <div class="skill-card"><span class="skill-number">03</span><h3>MACHINE LEARNING</h3><p>Scikit-learn · Model Evaluation · Feature Engineering</p></div>
+          <div class="skill-card"><span class="skill-number">04</span><h3>VISUALIZATION</h3><p>Plotly · Matplotlib · Seaborn</p></div>
+          <div class="skill-card"><span class="skill-number">05</span><h3>DATA &amp; CLOUD</h3><p>Azure · AWS · Databricks · Streamlit</p></div>
+          <div class="skill-card"><span class="skill-number">06</span><h3>CURRENT OBSESSION</h3><p>GenAI · RAG · LLM applications · Automation</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="section-kicker">04 / A LITTLE ABOUT ME</div>
+        <h2>The human behind the code.</h2>
+        <div class="about-box">
+          I'm someone who likes asking questions, exploring patterns and finding interesting ways to solve problems.
+          <br><br>
+          I enjoy working at the intersection of technology, data and creativity. I believe the best projects aren't just technically impressive — they actually solve something.
+          <br><br>
+          When I'm not building projects, I'm probably learning something new, overthinking an idea or wondering why a perfectly fine piece of code suddenly stopped working.
+          <blockquote>"Making data make sense. One questionable Google search at a time."</blockquote>
+        </div>
+      </section>
+
+<!-- REFLEX GAME SECTION -->
+<!-- <section class="reflex-game-section" id="reflex-game">
+
+  <div class="reflex-game-heading">
+    <div class="section-kicker">05 / A LITTLE DISTRACTION</div>
+    <h2>A little <em>distraction.</em></h2>
+    <p>
+      Think your reflexes are faster than your queries?
+      Let's find out.
+    </p>
+  </div>
+
+  <div class="reflex-game">
+
+    <div class="reflex-game-top">
+      <div>
+        <span class="reflex-game-label">THE REFLEX TEST</span>
+        <h3>Catch the dot<span>.</span></h3>
+      </div>
+      <span class="reflex-game-tag">30 SEC CHALLENGE</span>
+    </div>
+
+    <p class="reflex-game-description">
+      Click the glowing dot as many times as possible.
+      No SQL required. Probably.
+    </p>
+
+    <div class="reflex-game-stats">
+      <div class="reflex-stat">
+        <span class="reflex-stat-label">SCORE</span>
+        <strong id="reflex-score">00</strong>
+      </div>
+
+      <div class="reflex-stat">
+        <span class="reflex-stat-label">TIME LEFT</span>
+        <strong><span id="reflex-time">30</span><small>s</small></strong>
+      </div>
+
+      <div class="reflex-stat">
+        <span class="reflex-stat-label">BEST SCORE</span>
+        <strong id="reflex-best">00</strong>
+      </div>
+    </div>
+
+    <div class="reflex-game-area" id="reflex-game-area">
+      <button
+        class="reflex-dot"
+        id="reflex-dot"
+        type="button"
+        aria-label="Catch the dot"
+        hidden
+      ></button>
+
+      <div class="reflex-game-overlay" id="reflex-overlay">
+        <span>✳</span>
+        <p>Your next distraction awaits.</p>
+      </div>
+    </div>
+
+    <div class="reflex-game-footer">
+      <p id="reflex-message" aria-live="polite">
+        Ready when you are.
+      </p>
+
+      <button
+        class="reflex-start-btn"
+        id="reflex-start-btn"
+        type="button"
+      >
+        Start playing <span>↗</span>
+      </button>
+    </div>
+
+  </div> -->
+<!-- </section> --> 
+
+
+      <section class="section" id="contact">
+        <div class="section-kicker">05 / SAY HELLO</div>
+        <h2>Have something interesting?</h2>
+        <div class="contact-box">
+          <h3>Let's build something<br>worth talking about.</h3>
+          <p>Open to opportunities, collaborations, interesting problems and good conversations.</p>
+          <div class="contact-links">
+            <a class="button" href="mailto:khagesh1997@gmail.com">✉ Email me</a>
+            <a class="button" href="https://www.linkedin.com/in/khagesh-singh/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a class="button" href="https://github.com/khagesh1001" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div><span>© 2026 KHAGESH</span><span>MADE WITH HTML, CSS, COFFEE &amp; QUESTIONABLE SLEEP SCHEDULES.</span></div>
+      <p>THANKS FOR SCROLLING. YOU HAVE EXCELLENT TASTE.</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
